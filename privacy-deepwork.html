@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepWork – Privacy Policy</title><meta name="description" content="Hyo Labs makes small, privacy-friendly browser tools.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="wrap"><header><a class="logo" href="index.html">Hyo Labs</a></header>
+<main class="doc"><h1>Privacy Policy — DeepWork – Focus Site Blocker</h1>
+<p><em>Last updated: December 10, 2026</em></p>
+<p>DeepWork is built to work entirely in your browser. This policy explains what data the extension handles and where that data goes.</p>
+<h2>Summary</h2>
+<ul>
+<li>We do <strong>not</strong> collect, sell or share your personal data.</li>
+<li>Your block list, allowlist, schedules, settings and statistics are stored <strong>only on your device</strong>, in Chrome's local extension storage.</li>
+<li>The <strong>only</strong> data that leaves your device is your <strong>Pro license key</strong>, which is sent to Lemon Squeezy to activate and validate your purchase.</li>
+<li>There are no analytics, no tracking, no ads, no remote code and no account.</li>
+</ul>
+<h2>Data stored locally</h2>
+<p>| Data | Purpose | | --- | --- | | Websites you add to your block list and allowlist | To block (or allow) them | | Schedules, mode and focus-session settings | To apply your preferences | | Daily counts of blocked visits per blocked domain, passes used, focus minutes and sessions | To show your stats, charts and streaks | | An optional settings password, stored only as a SHA-256 hash | To protect your settings from quick changes | | License status (key, activation instance ID, last validation time) | To unlock Pro features |</p>
+<p>This data stays in <code>chrome.storage.local</code> on your computer. It is not synced to any server. Uninstalling the extension deletes it. You can also reset your stats at any time from the dashboard.</p>
+<p>DeepWork does not read the content of the pages you visit. Blocking uses Chrome's declarativeNetRequest API, which matches website addresses against your rules inside Chrome. When a site is blocked, its address is passed to DeepWork's own local "blocked" page so the page can show the site name and send you back after a pass. That address is never stored or transmitted. Only the domain is counted in your local stats.</p>
+<h2>Data sent to third parties</h2>
+<p><strong>Lemon Squeezy (license verification).</strong> When you activate DeepWork Pro, the extension sends your license key and a generated instance name (for example <code>chrome-1733850000000</code>) to <code>https://api.lemonsqueezy.com/v1/licenses/activate</code>. Afterwards it re-validates the key about once a week. If you deactivate, it notifies Lemon Squeezy. Lemon Squeezy processes this data under its own privacy policy (https://www.lemonsqueezy.com/privacy). Purchases are made on Lemon Squeezy's checkout page, and DeepWork never sees your payment details.</p>
+<p>No other network requests are made by the extension.</p>
+<h2>Permissions</h2>
+<ul>
+<li><strong>declarativeNetRequest</strong>: block or redirect the sites you choose.</li>
+<li><strong>storage</strong>: save your settings and stats locally.</li>
+<li><strong>alarms</strong>: end sessions and passes on time and switch schedules on and off.</li>
+<li><strong>activeTab</strong>: read the current tab's address only when you click the toolbar icon, so you can block that site.</li>
+<li><strong>api.lemonsqueezy.com</strong>: license activation and validation.</li>
+<li><strong>Optional access to websites (http/https)</strong>: requested only when you choose. It lets Chrome redirect blocked sites to DeepWork's focus page. No page content is read.</li>
+</ul>
+<h2>Children</h2>
+<p>DeepWork is a general-audience productivity tool and does not knowingly collect any data from anyone.</p>
+<h2>Changes</h2>
+<p>If this policy changes, we will update the date above and describe the change in the extension's release notes.</p>
+<h2>Contact</h2>
+<p>Questions? Contact us through the support link on the Chrome Web Store page.</p></main>
+<footer>© 2026 Hyo Labs · Payments by Lemon Squeezy, our merchant of record. </footer></div>
+</body></html>
