@@ -11,6 +11,7 @@ header{padding:28px 0;display:flex;justify-content:space-between;align-items:cen
 .card .body{padding:28px}.card h2{margin:0 0 4px;font-size:24px}.card .tag{color:var(--accent);font-weight:600;margin:0 0 12px}
 .card .links{margin-top:18px;display:flex;gap:16px;font-size:14px}
 .soon{display:inline-block;font-size:12px;font-weight:600;background:#eef2ff;color:var(--accent);padding:3px 10px;border-radius:99px}
+.buy{background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:7px 14px;border-radius:8px}.buy:hover{opacity:.9}.links{align-items:center}
 @media(max-width:760px){.card{grid-template-columns:1fr}.hero h1{font-size:34px}}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
 .doc{max-width:720px;padding-bottom:64px}.doc h1{font-size:32px;letter-spacing:-.02em}.doc code{background:#f1f0ee;padding:1px 5px;border-radius:4px;font-size:.9em}
