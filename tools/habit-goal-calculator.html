@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Habit Goal Calculator: Completion Rate, Days You Can Miss, 66-Day Date</title>
+<meta name="description" content="Free habit calculator. See your habit completion rate, how many days you still need this month to hit 80%, how many days you can miss, and the date your habit reaches 66 days.">
+<link rel="canonical" href="https://hyo-max.github.io/hyo-labs/tools/habit-goal-calculator.html">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body><div class="wrap">
+<div class="top"><a href="../">Hyo Labs</a><nav><a href="./">Free calculators</a></nav></div>
+
+<h1>Habit Goal Calculator</h1>
+<p class="lede">You don't need a perfect streak. Pick a target like 80% of days, and this tells you where you stand this month, how many more days you need, and how many you can still miss.</p>
+
+<div class="card">
+  <div class="grid">
+    <div><label for="len">Days in this month or challenge</label><input id="len" type="number" min="1" step="1" value="31"></div>
+    <div><label for="tgt">Target <small>% of days</small></label><select id="tgt"><option>60</option><option>70</option><option selected>80</option><option>90</option><option>100</option></select></div>
+    <div><label for="gone">Days gone so far</label><input id="gone" type="number" min="0" step="1" value="14"></div>
+    <div><label for="did">Days you did the habit</label><input id="did" type="number" min="0" step="1" value="10"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="out">
+    <div class="kpi"><span>Completion so far</span><b id="rate">–</b></div>
+    <div class="kpi"><span>Days still needed</span><b id="need">–</b></div>
+    <div class="kpi"><span>Days you can still miss</span><b id="miss">–</b></div>
+    <div class="kpi"><span>Best possible finish</span><b id="best">–</b></div>
+  </div>
+  <p class="note" id="msg" style="margin-top:14px"></p>
+</div>
+
+<div class="card">
+  <div class="grid">
+    <div><label for="start">Started the habit on</label><input id="start" type="date" value="2027-01-01"></div>
+    <div><label for="len2">Days to make it stick <small>median in research: 66</small></label><input id="len2" type="number" min="1" step="1" value="66"></div>
+  </div>
+  <p id="stick" style="margin:14px 0 0"></p>
+</div>
+
+<div class="cta">
+  <p><b>Let the sheet count it for you all year</b>2027 Habit Tracker for Google Sheets &amp; Excel: type an x, and it counts done days, completion %, current and best streak, with a monthly dashboard and a year heatmap.</p>
+  <a class="btn" href="https://yulabloom5.gumroad.com/l/habit-tracker-2027">See the tracker ($5.90)</a>
+  <a class="btn ghost" href="https://yulabloom5.gumroad.com/l/free-habit-tracker">Free January 2027 sheet</a>
+</div>
+
+<div class="prose">
+<h2>Example</h2>
+<p>January has 31 days. At an 80% target you need <b>25 days</b> (80% of 31 is 24.8, rounded up), so you can miss <b>6</b>. Two weeks in, with 10 of 14 days done, you are at 71%. You need 15 of the last 17 days, so you can miss only 2 more.</p>
+<h2>Why 80% and not a perfect streak?</h2>
+<p>A single missed day breaks a streak counter and often ends the habit with it. A percentage target survives a sick day or a trip. Missing one day now and then made little difference to forming a habit in the study behind the 66-day figure; what mattered was getting back to it.</p>
+<h2>Where does 66 days come from?</h2>
+<p>In a 2009 study at University College London (Lally and colleagues), people took a median of 66 days for a new daily behaviour to feel automatic. The range was wide, from 18 to 254 days, so treat 66 as a checkpoint, not a finish line.</p>
+</div>
+
+<footer>Made by Hyo Labs. Nothing you type leaves this page.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){
+  const L=Math.max(+$("len").value||0,0), T=+$("tgt").value, G=Math.min(Math.max(+$("gone").value||0,0),L), D=Math.min(Math.max(+$("did").value||0,0),G);
+  const req=Math.ceil(L*T/100-1e-9), left=L-G, need=Math.max(req-D,0), miss=left-need;
+  $("rate").textContent=G?Math.round(D/G*100)+"%":"–";
+  $("need").textContent=need>left?"Out of reach":need+" of "+left;
+  $("miss").textContent=miss>=0?miss:"0";
+  $("best").textContent=L?Math.round((D+left)/L*100)+"%":"–";
+  const m=$("msg");
+  if(miss<0){m.className="note neg";m.textContent=`${T}% (${req} days) is out of reach this time: the most you can reach is ${D+left} days. Set a new target for the rest of the month instead of quitting.`}
+  else{m.className="note pos";m.textContent=`You need ${req} of ${L} days for ${T}%. ${need?`Do it on ${need} of the remaining ${left} days`:"Target already reached"}${miss?`, and you can still miss ${miss}.`:need?" with no days off.":"."}`}
+  const s=$("start").value, n=+$("len2").value||0, st=$("stick");
+  if(s&&n){const d=new Date(s+"T00:00");d.setDate(d.getDate()+n-1);st.innerHTML=`Day ${n} lands on <b>${d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})}</b>.`}else st.textContent="";
+}
+document.addEventListener("input",calc); document.addEventListener("change",calc); calc();
+</script>
+</body></html>

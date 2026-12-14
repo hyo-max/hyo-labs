@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading Goal Calculator 2027: Pages and Minutes a Day for Your Book Goal</title>
+<meta name="description" content="Free reading goal calculator. Enter how many books you want to read in 2027 and see the pages per day, minutes per day and how often you need to finish a book. Check if you are on track mid-year.">
+<link rel="canonical" href="https://hyo-max.github.io/hyo-labs/tools/reading-goal-calculator.html">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body><div class="wrap">
+<div class="top"><a href="../">Hyo Labs</a><nav><a href="./">Free calculators</a></nav></div>
+
+<h1>Reading Goal Calculator</h1>
+<p class="lede">Want to read 12, 24 or 52 books in 2027? Turn the goal into a daily number you can actually keep: pages a day, minutes a day, and how often you need to finish a book.</p>
+
+<div class="card">
+  <div class="grid">
+    <div><label for="goal">Books you want to read</label><input id="goal" type="number" min="1" step="1" value="24"></div>
+    <div><label for="pages">Average pages per book</label><input id="pages" type="number" min="1" step="10" value="300"></div>
+    <div><label for="speed">Pages you read per hour <small>most adults: 30–50</small></label><input id="speed" type="number" min="1" step="5" value="40"></div>
+  </div>
+  <div class="grid" style="margin-top:14px">
+    <div><label for="days">Reading days per week</label><select id="days"><option value="7">7 (every day)</option><option value="6">6</option><option value="5">5 (weekdays)</option><option value="4">4</option><option value="3">3</option></select></div>
+    <div><label for="done">Books finished so far <small>optional</small></label><input id="done" type="number" min="0" step="1" placeholder="0"></div>
+    <div><label for="today">Today's date <small>to check if you're on track</small></label><input id="today" type="date"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="out">
+    <div class="kpi"><span>Pages per reading day</span><b id="ppd">–</b></div>
+    <div class="kpi"><span>Minutes per reading day</span><b id="mpd">–</b></div>
+    <div class="kpi"><span>Finish a book every</span><b id="every">–</b></div>
+    <div class="kpi"><span>Books per month</span><b id="bpm">–</b></div>
+  </div>
+  <p class="note" id="track" style="margin-top:14px"></p>
+</div>
+
+<div class="cta">
+  <p><b>Log every book and watch the goal fill up</b>2027 Reading Tracker for Google Sheets &amp; Excel: book log, goal progress, pages and genres dashboard, ratings and a 24-prompt reading challenge.</p>
+  <a class="btn" href="https://yulabloom5.gumroad.com/l/reading-tracker-2027">See the tracker ($5.90)</a>
+  <a class="btn ghost" href="https://yulabloom5.gumroad.com/l/free-reading-challenge">Free 2027 reading challenge</a>
+</div>
+
+<div class="prose">
+<h2>Example</h2>
+<p>24 books of about 300 pages is 7,200 pages in 2027. Reading every day, that is <b>about 20 pages a day</b>. At 40 pages an hour, <b>about 30 minutes a day</b>, and you finish a book roughly every 15 days.</p>
+<h2>Popular goals at a glance</h2>
+<table>
+<thead><tr><th>Goal (300-page books)</th><th class="n">Pages / day</th><th class="n">Minutes / day at 40 p/h</th></tr></thead>
+<tbody>
+<tr><td>12 books (1 a month)</td><td class="n">10</td><td class="n">15</td></tr>
+<tr><td>24 books (2 a month)</td><td class="n">20</td><td class="n">30</td></tr>
+<tr><td>36 books (3 a month)</td><td class="n">30</td><td class="n">44</td></tr>
+<tr><td>52 books (1 a week)</td><td class="n">43</td><td class="n">64</td></tr>
+</tbody>
+</table>
+<h2>Tips that make the number easier</h2>
+<ul>
+<li>Pair one long book with one short one. A 150-page novella counts the same as a 600-page epic.</li>
+<li>Audiobooks on a commute add up fast: 30 minutes a day is more than 180 hours a year.</li>
+<li>Track pages, not just books. Seeing 20 pages a day tick by keeps you going in the long middle of a book.</li>
+</ul>
+</div>
+
+<footer>Made by Hyo Labs. Nothing you type leaves this page.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id), f=(x,dp=0)=>x.toLocaleString("en-US",{maximumFractionDigits:dp,minimumFractionDigits:dp});
+const Y0=new Date(2027,0,1), Y1=new Date(2028,0,1), YD=365;
+function calc(){
+  const g=+$("goal").value||0, p=+$("pages").value||0, s=+$("speed").value||0, w=+$("days").value, done=+$("done").value||0;
+  const readDays=YD*w/7, total=g*p;
+  if(!g||!p||!s){["ppd","mpd","every","bpm"].forEach(i=>$(i).textContent="–");return}
+  const ppd=total/readDays;
+  $("ppd").textContent=f(ppd,ppd<10?1:0);
+  $("mpd").textContent=f(ppd/s*60)+" min";
+  $("every").textContent=f(YD/g,YD/g<10?1:0)+" days";
+  $("bpm").textContent=f(g/12,1);
+  const t=$("today").value?new Date($("today").value+"T00:00"):null, el=$("track");
+  if(!t||t<Y0||t>=Y1){el.textContent="Add today's date (in 2027) and books finished so far to see whether you're on track.";el.className="note";return}
+  const passed=Math.round((t-Y0)/864e5)+1, expected=g*passed/YD, left=YD-passed, rem=Math.max(g-done,0);
+  const newEvery=rem? left/rem : 0, diff=done-expected;
+  el.className="note "+(diff>=0?"pos":"neg");
+  el.textContent= (diff>=0? `On track: ${f(done)} done vs ${f(expected,1)} expected by day ${passed}.` : `Behind by ${f(-diff,1)} books (${f(done)} done vs ${f(expected,1)} expected by day ${passed}).`)
+    + (rem? ` To finish ${f(g)}, read ${f(rem*p/(left*w/7||1))} pages per reading day and finish a book every ${f(newEvery,1)} days from here.` : " Goal reached!");
+}
+document.addEventListener("input",calc); document.addEventListener("change",calc); calc();
+</script>
+</body></html>
