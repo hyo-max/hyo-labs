@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Savings Goal Calculator: How Much to Save Each Month (Free)</title>
+<meta name="description" content="Free savings goal calculator. Enter your goal, what you have saved and your deadline to see how much to save each month, with or without interest. Or enter a monthly amount to see when you'll reach it.">
+<link rel="canonical" href="https://hyo-max.github.io/hyo-labs/tools/savings-goal-calculator.html">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body><div class="wrap">
+<div class="top"><a href="../">Hyo Labs</a><nav><a href="./">Free calculators</a></nav></div>
+
+<h1>Savings Goal Calculator</h1>
+<p class="lede">Emergency fund, a trip, a house deposit: enter the goal and the deadline and get the monthly number. Already know what you can put aside? See the month you'll get there.</p>
+
+<div class="card">
+  <div class="grid">
+    <div><label for="goal">Savings goal ($)</label><input id="goal" type="number" step="100" value="10000"></div>
+    <div><label for="have">Already saved ($)</label><input id="have" type="number" step="100" value="1200"></div>
+    <div><label for="months">Months to reach it</label><input id="months" type="number" min="1" step="1" value="12"></div>
+    <div><label for="apy">Interest <small>APY %, 0 if none</small></label><input id="apy" type="number" step="0.1" value="4"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="out">
+    <div class="kpi"><span>Save each month</span><b id="pm">–</b></div>
+    <div class="kpi"><span>Each week</span><b id="pw">–</b></div>
+    <div class="kpi"><span>Interest earned</span><b id="int">–</b></div>
+    <div class="kpi"><span>You put in</span><b id="put">–</b></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="grid"><div><label for="can">Or: I can save per month ($)</label><input id="can" type="number" step="10" value="500"></div></div>
+  <p id="when" style="margin:14px 0 0"></p>
+</div>
+
+<div class="cta">
+  <p><b>Track the goal month by month</b>2027 Budget Planner for Google Sheets &amp; Excel: savings goals, monthly budget vs actual, savings rate and a yearly dashboard.</p>
+  <a class="btn" href="https://yulabloom5.gumroad.com/l/budget-planner-2027">See the planner ($6.90)</a>
+  <a class="btn ghost" href="https://yulabloom5.gumroad.com/l/free-budget-sheet">Free budget spreadsheet</a>
+</div>
+
+<div class="prose">
+<h2>Example</h2>
+<p>Goal $10,000, $1,200 already saved, 12 months: about <b>$733 a month</b> with no interest. In an account paying 4% APY it drops to about <b>$716</b>, because interest covers the rest.</p>
+<h2>How big should an emergency fund be?</h2>
+<p>A common rule of thumb is three to six months of essential costs: rent, bills, groceries, insurance and minimum debt payments. The <a href="50-30-20-budget-calculator.html">50/30/20 calculator</a> gives you a quick "needs" number to start from.</p>
+</div>
+
+<footer>Made by Hyo Labs. Educational tool only. Not financial advice. Interest is compounded monthly from the APY and assumed constant.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id), d=x=>"$"+Math.round(x).toLocaleString("en-US");
+function calc(){
+  const G=+$("goal").value||0, P=+$("have").value||0, n=Math.max(1,Math.round(+$("months").value||1)), apy=(+$("apy").value||0)/100;
+  const r=Math.pow(1+apy,1/12)-1, g=Math.pow(1+r,n);
+  let C = r? (G-P*g)*r/(g-1) : (G-P)/n; C=Math.max(C,0);
+  $("pm").textContent=d(C); $("pw").textContent=d(C*12/52); $("put").textContent=d(C*n);
+  $("int").textContent=d(Math.max(G-P-C*n,0)*(C>0?1:0) + (C>0?0:Math.max(P*g-P,0)));
+  const can=+$("can").value||0, w=$("when");
+  if(P>=G){w.textContent="You've already reached this goal.";return}
+  if(can<=0&&!r){w.textContent="Enter a monthly amount to see when you'll reach the goal.";return}
+  let b=P,m=0; while(b<G&&m<1200){b=b*(1+r)+can;m++}
+  if(m>=1200){w.textContent="At that amount it would take more than 100 years. Try a bigger monthly number.";return}
+  const t=new Date(); t.setMonth(t.getMonth()+m);
+  w.innerHTML=`At ${d(can)} a month you reach ${d(G)} in <b>${m} month${m>1?"s":""}</b> (around ${t.toLocaleDateString("en-US",{month:"long",year:"numeric"})}).`;
+}
+document.addEventListener("input",calc); calc();
+</script>
+</body></html>
