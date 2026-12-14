@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korean Number Converter: Sino-Korean vs Native Korean, Time and Age</title>
+<meta name="description" content="Free Korean number converter. Type any number to see it in Sino-Korean (il, i, sam) and Native Korean (hana, dul, set) with Hangul and romanization, plus how to say the time and your age in Korean.">
+<link rel="canonical" href="https://hyo-max.github.io/hyo-labs/tools/korean-number-converter.html">
+<link rel="stylesheet" href="tools.css">
+<style>.big{font-size:30px;font-weight:700;letter-spacing:-.01em;margin:2px 0}.rom{color:var(--mute);font-size:15px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.box{background:var(--acc-l);border-radius:11px;padding:16px}.box h3{margin:0;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.use{font-size:13px;color:var(--mute);margin-top:6px}</style>
+</head>
+<body><div class="wrap">
+<div class="top"><a href="../">Hyo Labs</a><nav><a href="./">Free tools</a></nav></div>
+
+<h1>Korean Number Converter</h1>
+<p class="lede">Korean has two number systems. Type a number to see both, in Hangul and romanization, and when to use each. Then try the time and age converters below.</p>
+
+<div class="card">
+  <div class="grid"><div><label for="n">Number</label><input id="n" type="number" min="0" max="999999999999" step="1" value="25"></div></div>
+  <div class="two" style="margin-top:16px">
+    <div class="box"><h3>Sino-Korean</h3><div class="big" id="sk"></div><div class="rom" id="skr"></div><div class="use">Money, dates, minutes, phone numbers, floors, months.</div></div>
+    <div class="box"><h3>Native Korean</h3><div class="big" id="nk"></div><div class="rom" id="nkr"></div><div class="use" id="nkuse">Counting things and people, age, hours. Goes up to 99.</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Say the time</h2>
+  <div class="grid"><div><label for="t">Time</label><input id="t" type="time" value="15:25"></div></div>
+  <p class="big" id="tk" style="margin-top:14px"></p><p class="rom" id="tkr"></p>
+  <p class="note">Hours use Native Korean (with 한, 두, 세, 네, 열한, 열두), minutes use Sino-Korean. 오전 (ojeon) = a.m., 오후 (ohu) = p.m.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Say your age</h2>
+  <div class="grid"><div><label for="a">Age</label><input id="a" type="number" min="1" max="99" value="20"></div></div>
+  <p class="big" id="ak" style="margin-top:14px"></p><p class="rom" id="akr"></p>
+  <p class="note">Age uses Native Korean + 살 (sal). Since 2023 Korea officially uses international age (만 나이) in law and paperwork.</p>
+</div>
+
+<div class="cta">
+  <p><b>Both systems on one printable page</b>Korean Numbers &amp; Counting Cheat Sheet: Sino vs Native side by side, the shortened counter forms, and the common counters (개, 명, 살, 시, 번, 권, 잔, 병…).</p>
+  <a class="btn" href="https://yulabloom5.gumroad.com/l/rnojcyy">Get the cheat sheet ($2)</a>
+  <a class="btn ghost" href="https://yulabloom5.gumroad.com/l/pqrai">All 11 Korean study guides</a>
+</div>
+
+<div class="prose">
+<h2>The two systems at a glance</h2>
+<table>
+<thead><tr><th>#</th><th>Sino-Korean</th><th>Native Korean</th><th>Native before a counter</th></tr></thead>
+<tbody id="ref"></tbody>
+</table>
+<h2>Good to know</h2>
+<ul>
+<li>Korean groups big numbers by 10,000 (만, man), not 1,000. 100,000 is 십만 (sipman, "ten ten-thousands").</li>
+<li>10, 100, 1,000 and 10,000 drop the "one": 십, 백, 천, 만, not 일십 or 일만. 100 million is 일억 (ireok).</li>
+<li>Romanization here is spelled syllable by syllable. Sounds change in real speech, e.g. 십육 (16) is said [심뉵] simnyuk.</li>
+</ul>
+</div>
+
+<footer>Made by Hyo Labs. Nothing you type leaves this page.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const SD=["","일","이","삼","사","오","육","칠","팔","구"], SR=["","il","i","sam","sa","o","yuk","chil","pal","gu"];
+const SU=[["",""],["십","sip"],["백","baek"],["천","cheon"]], BIG=[["",""],["만","man"],["억","eok"]];
+function sino4(n){let h=[],r=[];const s=String(n).padStart(4,"0");for(let i=0;i<4;i++){const d=+s[i],p=3-i;if(!d)continue;if(!(d===1&&p>0)){h.push(SD[d]);r.push(SR[d])}if(p){h.push(SU[p][0]);r.push(SU[p][1])}}return [h.join(""),r.join("-")]}
+function sino(n){if(n===0)return["영 / 공","yeong / gong"];let H=[],R=[],g=0;while(n>0){const c=n%10000;if(c){let [h,r]=sino4(c);if(g===1&&c===1){h="";r=""}H.unshift(h+BIG[g][0]);R.unshift([r,BIG[g][1]].filter(Boolean).join("-"))}n=Math.floor(n/10000);g++}return[H.join(" "),R.join(" ")]}
+const NO=["","하나","둘","셋","넷","다섯","여섯","일곱","여덟","아홉"], NOR=["","hana","dul","set","net","daseot","yeoseot","ilgop","yeodeol","ahop"];
+const NC=["","한","두","세","네","다섯","여섯","일곱","여덟","아홉"], NCR=["","han","du","se","ne","daseot","yeoseot","ilgop","yeodeol","ahop"];
+const NT=["","열","스물","서른","마흔","쉰","예순","일흔","여든","아흔"], NTR=["","yeol","seumul","seoreun","maheun","swin","yesun","ilheun","yeodeun","aheun"];
+function native(n,counter){if(n<1||n>99)return null;const t=Math.floor(n/10),o=n%10;let h=NT[t],r=NTR[t];
+  if(counter&&n===20){return["스무","seumu"]}
+  const oh=counter?NC[o]:NO[o], or=counter?NCR[o]:NOR[o];return[h+oh,[r,or].filter(Boolean).join(" ")]}
+function calc(){
+  let n=Math.floor(+$("n").value||0); n=Math.max(0,Math.min(n,999999999999));
+  const [h,r]=sino(n); $("sk").textContent=h; $("skr").textContent=r;
+  const nk=native(n,false), nc=native(n,true);
+  if(nk){$("nk").textContent=nk[0];$("nkr").textContent=nk[1]+(nc[0]!==nk[0]?`  ·  before a counter: ${nc[0]} (${nc[1]})`:"")}
+  else{$("nk").textContent="—";$("nkr").textContent=n===0?"Native Korean has no everyday zero.":"Above 99, Koreans switch to Sino-Korean."}
+  const tv=$("t").value; if(tv){let [hh,mm]=tv.split(":").map(Number);const ap=hh<12?["오전","ojeon"]:["오후","ohu"];let h12=hh%12||12;const hn=native(h12,true);
+    let k=`${ap[0]} ${hn[0]} 시`, kr=`${ap[1]} ${hn[1]} si`; if(mm===30){k+=" 반";kr+=" ban"} else if(mm){const m=sino(mm);k+=` ${m[0]} 분`;kr+=` ${m[1]} bun`}
+    $("tk").textContent=k; $("tkr").textContent=kr}
+  const a=Math.floor(+$("a").value||0), an=native(a,true); if(an){$("ak").textContent=`${an[0]} 살`;$("akr").textContent=`${an[1]} sal`}else{$("ak").textContent="—";$("akr").textContent="Use 1–99."}
+}
+let rows="";[1,2,3,4,5,6,7,8,9,10,11,20,30,100].forEach(i=>{const s=sino(i),nn=native(i,false),nc=native(i,true);rows+=`<tr><td>${i}</td><td>${s[0]} <span class="note">${s[1]}</span></td><td>${nn?nn[0]+' <span class="note">'+nn[1]+'</span>':"—"}</td><td>${nc&&nc[0]!==nn[0]?nc[0]+' <span class="note">'+nc[1]+'</span>':"—"}</td></tr>`});$("ref").innerHTML=rows;
+document.addEventListener("input",calc); calc();
+</script>
+</body></html>
