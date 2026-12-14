@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 Reading Challenge: 24 Prompts (Free Interactive Checklist)</title>
+<meta name="description" content="A free 2027 reading challenge with 24 prompts, two books a month. Type the book you picked for each prompt, tick it off, and watch your progress. Saved in your browser, printable, no sign-up.">
+<link rel="canonical" href="https://hyo-max.github.io/hyo-labs/tools/reading-challenge-2027.html">
+<link rel="stylesheet" href="tools.css">
+<style>
+.rc{width:100%;border-collapse:collapse}.rc td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.rc td.no{width:34px;color:var(--mute);font-variant-numeric:tabular-nums}.rc td.p{width:42%;font-weight:600;font-size:15px}
+.rc input[type=text]{padding:8px 10px}.rc input[type=checkbox]{width:20px;height:20px;accent-color:var(--good)}
+.rc tr.done td.p{color:var(--good)}.mon td{background:#faf9f6;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.track{height:12px;background:#ecebe6;border-radius:8px;overflow:hidden}.track div{height:100%;background:var(--good);width:0;transition:width .2s}
+@media(max-width:600px){.rc td.p{width:auto}.rc tr:not(.mon) td.p{display:block;border:0;padding-bottom:0}.rc td.no{display:none}}
+@media print{.cta,.top,.noprint,footer{display:none}.card{border:0;padding:0}body{background:#fff}}
+</style>
+</head>
+<body><div class="wrap">
+<div class="top"><a href="../">Hyo Labs</a><nav><a href="./">Free tools</a></nav></div>
+
+<h1>2027 Reading Challenge: 24 Prompts</h1>
+<p class="lede">Two books a month, 24 by December. Each prompt nudges you toward something you wouldn't pick on autopilot. Type your book next to a prompt and tick it when you finish. Your list stays in this browser.</p>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b id="count">0 of 24 done</b><span class="note noprint"><a href="#" id="print">Print</a> · <a href="#" id="reset">Clear</a></span></div>
+  <div class="track"><div id="bar"></div></div>
+</div>
+
+<div class="card"><table class="rc"><tbody id="list"></tbody></table></div>
+
+<div class="cta">
+  <p><b>Want it in a spreadsheet with a dashboard?</b>The free spreadsheet version has the same 24 prompts. The full 2027 Reading Tracker adds a book log, yearly goal, pages per month, genres and ratings.</p>
+  <a class="btn" href="https://yulabloom5.gumroad.com/l/free-reading-challenge">Free spreadsheet version</a>
+  <a class="btn ghost" href="https://yulabloom5.gumroad.com/l/reading-tracker-2027">Full tracker ($5.90)</a>
+</div>
+
+<div class="prose">
+<h2>How to make 24 books happen</h2>
+<ul>
+<li><b>Mix lengths.</b> Follow a long book with a short one. "Over 500 pages" and "under 200 pages" are both on the list.</li>
+<li><b>One book can't fill two prompts.</b> That keeps the list varied. Bend it if you want; it's your challenge.</li>
+<li><b>Audiobooks count.</b> There's even a prompt for one.</li>
+<li><b>Behind in June?</b> The <a href="reading-goal-calculator.html">reading goal calculator</a> tells you how many pages a day gets you back on track.</li>
+</ul>
+</div>
+
+<footer>Made by Hyo Labs. Nothing you type leaves this page.</footer>
+</div>
+<script>
+const P=["A book published in 2027","A book under 200 pages","A book over 500 pages","A book translated into English","A book by an author from Asia","A classic you never read","A memoir or biography","A book a friend recommended","A book with a colour in the title","A book you own but never opened","A debut novel","A book set in a country you've never visited","A book of poetry or short stories","A graphic novel","A book about money or work","A book that became a film or series","A mystery or thriller","A book from the year you were born","A science or nature book","A re-read of a favourite","An audiobook","A book recommended by a bookseller or librarian","A book with a one-word title","A book you chose only for the cover"];
+const M=["January","February","March","April","May","June","July","August","September","October","November","December"], K="hyo-rc-2027";
+let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const L=document.getElementById("list"); let h="";
+P.forEach((p,i)=>{ if(i%2===0) h+=`<tr class="mon"><td colspan="4">${M[i/2]}</td></tr>`;
+  h+=`<tr id="r${i}"><td class="no">${i+1}</td><td class="p">${p}</td><td><input type="text" data-i="${i}" placeholder="My book" aria-label="Book for: ${p}"></td><td style="width:30px"><input type="checkbox" data-i="${i}" aria-label="Done: ${p}"></td></tr>`});
+L.innerHTML=h;
+L.querySelectorAll("input").forEach(el=>{const i=el.dataset.i,s=S[i]||{}; if(el.type==="checkbox")el.checked=!!s.d; else el.value=s.b||"";});
+function upd(){let n=0;P.forEach((_,i)=>{const d=!!(S[i]&&S[i].d);n+=d;document.getElementById("r"+i).classList.toggle("done",d)});
+  document.getElementById("count").textContent=`${n} of 24 done`;document.getElementById("bar").style.width=(n/24*100)+"%";}
+L.addEventListener("input",e=>{const el=e.target,i=el.dataset.i;S[i]=S[i]||{};if(el.type==="checkbox")S[i].d=el.checked;else S[i].b=el.value;try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}upd()});
+document.getElementById("print").onclick=e=>{e.preventDefault();print()};
+document.getElementById("reset").onclick=e=>{e.preventDefault();if(confirm("Clear your list?")){S={};try{localStorage.removeItem(K)}catch(x){}L.querySelectorAll("input").forEach(el=>el.type==="checkbox"?el.checked=false:el.value="");upd()}};
+upd();
+</script>
+</body></html>
