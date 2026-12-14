@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korean Particle Checker: 을 or 를? 이 or 가? 은 or 는? (Free Tool)</title>
+<meta name="description" content="Free Korean particle checker. Type a Korean word and instantly see the right particle: 을/를, 이/가, 은/는, 과/와, 으로/로, 이에요/예요, 아/야, with the rule explained (final consonant, batchim).">
+<link rel="canonical" href="https://hyo-max.github.io/hyo-labs/tools/korean-particle-checker.html">
+<link rel="stylesheet" href="tools.css">
+<style>.pt td.w{font-size:20px;font-weight:700}.pt td.r{color:var(--mute);font-size:13px}.badge{display:inline-block;background:var(--acc-l);border-radius:8px;padding:4px 10px;font-weight:600;font-size:14px}</style>
+</head>
+<body><div class="wrap">
+<div class="top"><a href="../">Hyo Labs</a><nav><a href="./">Free tools</a></nav></div>
+
+<h1>Korean Particle Checker</h1>
+<p class="lede">Is it 을 or 를? 이 or 가? It depends only on how the word ends. Type any Korean word (a name, a noun) and get every common particle attached correctly, with the reason.</p>
+
+<div class="card">
+  <div class="grid"><div><label for="w">Korean word <small>e.g. 사과, 책, 서울, 민준</small></label><input id="w" value="책" lang="ko"></div></div>
+  <p style="margin:14px 0 0"><span class="badge" id="why"></span></p>
+</div>
+
+<div class="card">
+  <table class="pt"><thead><tr><th>Particle</th><th>Your word</th><th>What it does</th></tr></thead><tbody id="out"></tbody></table>
+</div>
+
+<div class="cta">
+  <p><b>Every particle on one printable page</b>Korean Particles Cheat Sheet: the 13 everyday Korean particles on one printable chart, including 은/는, 이/가, 을/를 and 에 vs 에서.</p>
+  <a class="btn" href="https://yulabloom5.gumroad.com/l/unvofm">Get the cheat sheet ($3)</a>
+  <a class="btn ghost" href="https://yulabloom5.gumroad.com/l/lozobt">Grammar Pack (4 sheets)</a>
+</div>
+
+<div class="prose">
+<h2>The rule</h2>
+<p>A Korean syllable can end in a vowel (사<b>과</b>) or a consonant called <i>batchim</i> (<b>책</b>, ends in ㄱ). Most particle pairs have one form for each:</p>
+<table>
+<thead><tr><th>Ends in a consonant</th><th>Ends in a vowel</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>을</td><td>를</td><td>object</td></tr>
+<tr><td>이</td><td>가</td><td>subject</td></tr>
+<tr><td>은</td><td>는</td><td>topic / contrast</td></tr>
+<tr><td>과</td><td>와</td><td>"and / with" (written)</td></tr>
+<tr><td>이랑</td><td>랑</td><td>"and / with" (spoken)</td></tr>
+<tr><td>이에요</td><td>예요</td><td>"is" (polite)</td></tr>
+<tr><td>아</td><td>야</td><td>calling a friend by name</td></tr>
+<tr><td>으로 (but ㄹ → 로)</td><td>로</td><td>direction, means</td></tr>
+</tbody>
+</table>
+<p>Words that end in ㄹ take 로, not 으로: 서울로, 연필로. That's the one exception people miss.</p>
+</div>
+
+<footer>Made by Hyo Labs. Nothing you type leaves this page.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const JONG=["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+const P=[["을","를","object marker"],["이","가","subject marker"],["은","는","topic marker"],["과","와","and / with (written)"],["이랑","랑","and / with (spoken)"],["이에요","예요","is (polite): 책이에요 = it's a book"],["아","야","calling someone: 민준아!"],["으로","로","to / toward / by means of"]];
+function calc(){
+  const w=$("w").value.trim(), ch=w.slice(-1), c=ch.charCodeAt(0);
+  if(!w||c<0xAC00||c>0xD7A3){$("why").textContent=w?"The last character isn't a Korean syllable. Try a word in Hangul, e.g. 사과.":"Type a Korean word.";$("out").innerHTML="";return}
+  const j=(c-0xAC00)%28, has=j>0, isL=j===8;
+  $("why").textContent=has?`“${ch}” ends in a consonant (${JONG[j]})${isL?": ㄹ is special for 으로/로":""}`:`“${ch}” ends in a vowel (no batchim)`;
+  $("out").innerHTML=P.map(([a,b,d],i)=>{let p=has?a:b; if(i===7&&isL)p="로";
+    return `<tr><td>${a} / ${b}</td><td class="w" lang="ko">${w}${p}</td><td class="r">${d}</td></tr>`}).join("");
+}
+document.addEventListener("input",calc); calc();
+</script>
+</body></html>
