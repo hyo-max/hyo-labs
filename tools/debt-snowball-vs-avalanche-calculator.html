@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debt Snowball vs Avalanche Calculator: Which Pays Off Your Debt Faster?</title>
+<meta name="description" content="Free debt snowball vs avalanche calculator. Enter up to 8 debts and an extra monthly payment to compare your debt-free date, total interest and payoff order for both methods, side by side.">
+<link rel="canonical" href="https://hyo-max.github.io/hyo-labs/tools/debt-snowball-vs-avalanche-calculator.html">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body><div class="wrap">
+<div class="top"><a href="../">Hyo Labs</a><nav><a href="./">Free calculators</a></nav></div>
+
+<h1>Debt Snowball vs Avalanche Calculator</h1>
+<p class="lede">List your debts once and compare both methods: how many months until you are debt-free, how much interest you pay, and which debt closes first. The example debts are filled in so you can see how it works. Replace them with yours.</p>
+
+<div class="card">
+  <table>
+    <thead><tr><th>Debt</th><th class="n">Balance ($)</th><th class="n">APR (%)</th><th class="n">Minimum ($/mo)</th></tr></thead>
+    <tbody id="debts"></tbody>
+  </table>
+  <div class="grid" style="margin-top:16px">
+    <div><label for="extra">Extra payment per month ($) <small>on top of all minimums</small></label><input id="extra" type="number" step="10" value="250"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="out" id="out"></div>
+  <p class="note" id="verdict"></p>
+  <table style="margin-top:10px"><thead><tr><th>Payoff order</th><th>Snowball (smallest balance first)</th><th>Avalanche (highest APR first)</th></tr></thead><tbody id="order"></tbody></table>
+  <p class="note">Interest is calculated monthly (APR ÷ 12). Your monthly total stays fixed: when a debt is paid off, its minimum rolls into the next one. Lenders' numbers may differ slightly. Not financial advice.</p>
+</div>
+
+<div class="cta">
+  <p><b>Turn this into a plan you can follow</b>Debt Payoff Planner for Google Sheets &amp; Excel: up to 15 debts, a month-by-month plan, payment log, debt-free date and progress chart.</p>
+  <a class="btn" href="https://yulabloom5.gumroad.com/l/debt-payoff-planner">See the planner ($6.90)</a>
+  <a class="btn ghost" href="https://yulabloom5.gumroad.com/l/free-debt-calculator">Free spreadsheet version</a>
+</div>
+
+<div class="prose">
+<h2>Snowball or avalanche?</h2>
+<p><b>Avalanche</b> (highest interest rate first) always costs the same or less interest. <b>Snowball</b> (smallest balance first) closes debts sooner, which many people find easier to stick with. With the example debts and $250 extra a month, avalanche finishes in 42 months with $4,066 of interest; snowball takes 43 months and $4,310. Paying only the minimums takes 63 months and $7,479.</p>
+<p>The gap is small when your rates are similar and large when one debt has a much higher rate. Run your own numbers above.</p>
+</div>
+
+<footer>Made by Hyo Labs. Educational tool only. Not financial advice.</footer>
+</div>
+<script src="debt.js"></script>
+<script>
+const EX=[["Store Card",850,26.99,35],["Medical Bill",1400,0,50],["Credit Card",4200,22.9,120],["Car Loan",9800,6.5,260],["Student Loan",18500,5.2,210],["","","",""],["","","",""],["","","",""]];
+const $=id=>document.getElementById(id), d=x=>"$"+Math.round(x).toLocaleString("en-US");
+$("debts").innerHTML=EX.map((r,i)=>`<tr><td><input aria-label="Debt ${i+1} name" value="${r[0]}" placeholder="Debt ${i+1}"></td>`+[1,2,3].map(j=>`<td class="n"><input aria-label="Debt ${i+1} ${["","balance","APR","minimum"][j]}" style="text-align:right" type="number" step="0.01" value="${r[j]}"></td>`).join("")+"</tr>").join("");
+function when(m){const t=new Date();t.setDate(1);t.setMonth(t.getMonth()+m);return t.toLocaleDateString("en-US",{month:"short",year:"numeric"})}
+function calc(){
+  const debts=[...$("debts").rows].map((tr,i)=>{const x=tr.querySelectorAll("input");return{name:x[0].value||("Debt "+(i+1)),bal:parseFloat(x[1].value)||0,apr:parseFloat(x[2].value)||0,min:parseFloat(x[3].value)||0}}).filter(d=>d.bal>0);
+  const extra=parseFloat($("extra").value)||0;
+  if(!debts.length){$("out").innerHTML="";$("verdict").textContent="Add at least one debt.";$("order").innerHTML="";return}
+  const s=simulate(debts,extra,"snowball"),a=simulate(debts,extra,"avalanche"),b=simulate(debts,0,"avalanche");
+  if(s.stuck||a.stuck){$("out").innerHTML="";$("verdict").textContent="These payments don't cover the interest. Raise a minimum or the extra payment.";$("order").innerHTML="";return}
+  $("out").innerHTML=`<div class="kpi"><span>Snowball</span><b>${s.months} mo</b><div class="note">${when(s.months)} · ${d(s.interest)} interest</div></div><div class="kpi"><span>Avalanche</span><b>${a.months} mo</b><div class="note">${when(a.months)} · ${d(a.interest)} interest</div></div>`+(b.stuck?"":`<div class="kpi" style="background:#f3f2ef"><span>Minimums only</span><b>${b.months} mo</b><div class="note">${d(b.interest)} interest</div></div>`);
+  const diff=s.interest-a.interest;
+  $("verdict").textContent=Math.abs(diff)<1?"Both methods cost about the same here.":`Avalanche saves ${d(diff)} in interest`+(s.months!==a.months?` and finishes ${Math.abs(s.months-a.months)} month(s) ${a.months<s.months?"sooner":"later"}.`:".")+(extra>0&&!b.stuck?` Your extra ${d(extra)}/month saves ${d(b.interest-a.interest)} vs minimums only.`:"");
+  const so=[...s.order].sort((x,y)=>x.month-y.month),ao=[...a.order].sort((x,y)=>x.month-y.month);
+  $("order").innerHTML=so.map((x,i)=>`<tr><td>${i+1}</td><td>${x.name} <span class="note">(${when(x.month)})</span></td><td>${ao[i].name} <span class="note">(${when(ao[i].month)})</span></td></tr>`).join("");
+}
+document.addEventListener("input",calc); calc();
+</script>
+</body></html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50/30/20 Budget Calculator (2027): Split Your Take-Home Pay</title>
+<meta name="description" content="Free 50/30/20 budget calculator. Enter your monthly take-home pay to see how much goes to needs, wants and savings, then compare with what you actually spend. Change the split to 60/20/20 or 70/20/10.">
+<link rel="canonical" href="https://hyo-max.github.io/hyo-labs/tools/50-30-20-budget-calculator.html">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body><div class="wrap">
+<div class="top"><a href="../">Hyo Labs</a><nav><a href="./">Free calculators</a></nav></div>
+
+<h1>50/30/20 Budget Calculator</h1>
+<p class="lede">The 50/30/20 rule splits your take-home pay into needs (50%), wants (30%) and savings or debt payments (20%). Enter your pay to get your three numbers. Add what you spend today to see where you are over.</p>
+
+<div class="card">
+  <div class="grid">
+    <div><label for="pay">Monthly take-home pay ($)</label><input id="pay" type="number" step="10" value="3900"></div>
+    <div><label for="split">Split</label><select id="split"><option value="50,30,20">50 / 30 / 20</option><option value="60,20,20">60 / 20 / 20</option><option value="70,20,10">70 / 20 / 10</option><option value="40,30,30">40 / 30 / 30</option></select></div>
+  </div>
+  <div class="grid" style="margin-top:14px">
+    <div><label for="aN">You spend on needs ($) <small>rent, bills, groceries</small></label><input id="aN" type="number" step="10" placeholder="optional"></div>
+    <div><label for="aW">You spend on wants ($) <small>eating out, shopping</small></label><input id="aW" type="number" step="10" placeholder="optional"></div>
+    <div><label for="aS">You save / pay down debt ($)</label><input id="aS" type="number" step="10" placeholder="optional"></div>
+  </div>
+</div>
+
+<div class="card">
+  <table>
+    <thead><tr><th>Bucket</th><th class="n">Target</th><th class="n">You</th><th class="n">Difference</th></tr></thead>
+    <tbody id="tbl"></tbody>
+  </table>
+  <p class="note">Use pay after tax. If your rent alone is over half your pay, start with 60/20/20 or 70/20/10 and move toward 50/30/20 over time.</p>
+</div>
+
+<div class="cta">
+  <p><b>Plan all 12 months of 2027</b>2027 Budget Planner for Google Sheets &amp; Excel: 50/30/20 setup, monthly budget vs actual, savings rate and a yearly dashboard.</p>
+  <a class="btn" href="https://yulabloom5.gumroad.com/l/budget-planner-2027">See the planner ($6.90)</a>
+  <a class="btn ghost" href="https://yulabloom5.gumroad.com/l/free-budget-sheet">Free spreadsheet version</a>
+</div>
+
+<div class="prose">
+<h2>Example</h2>
+<p>On $3,900 a month: <b>$1,950</b> for needs, <b>$1,170</b> for wants and <b>$780</b> for savings and extra debt payments.</p>
+<h2>What counts as a need?</h2>
+<p>Things you would still pay if you lost your job next month: housing, utilities, basic groceries, insurance, minimum debt payments, transport to work. Everything else is a want, even if it feels normal.</p>
+</div>
+
+<footer>Made by Hyo Labs. Educational tool only. Not financial advice.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id), d=x=>(x<0?"-$":"$")+Math.abs(Math.round(x)).toLocaleString("en-US");
+function calc(){
+  const pay=parseFloat($("pay").value)||0, sp=$("split").value.split(",").map(Number);
+  const names=["Needs","Wants","Savings & debt"], act=["aN","aW","aS"].map(id=>$(id).value===""?null:parseFloat($(id).value));
+  $("tbl").innerHTML=names.map((n,i)=>{const t=pay*sp[i]/100,a=act[i];let diff="–",cls="";
+    if(a!==null){const g=i===2?a-t:t-a;diff=(g>=0?"+":"")+d(g);cls=g>=0?"pos":"neg"}
+    return `<tr><td>${n} <span class="note">${sp[i]}%</span></td><td class="n">${d(t)}</td><td class="n">${a===null?"–":d(a)}</td><td class="n ${cls}">${diff}</td></tr>`}).join("");
+}
+document.addEventListener("input",calc); document.addEventListener("change",calc); calc();
+</script>
+</body></html>
